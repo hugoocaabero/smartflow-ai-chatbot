@@ -1,0 +1,160 @@
+{
+  "name": "workflow_chatbot_",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        80,
+        208
+      ],
+      "id": "786c8989-a0b1-434f-b8d3-32248c95bef9",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "5JzApxrpaIrebUsS",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sessionIdType": "=customKey",
+        "sessionKey": "={{ $json.sessionId }}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        224,
+        208
+      ],
+      "id": "fda83e65-4eb1-4821-9ce8-c8d1aab2d3de",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1fLpwrsqX7SIEql9CGlELqzC8UUQjAsd31t0i6_NUufQ",
+          "mode": "list",
+          "cachedResultName": "FAQ",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1fLpwrsqX7SIEql9CGlELqzC8UUQjAsd31t0i6_NUufQ/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1940068804,
+          "mode": "list",
+          "cachedResultName": "Respuestas de formulario 1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1fLpwrsqX7SIEql9CGlELqzC8UUQjAsd31t0i6_NUufQ/edit#gid=1940068804"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        368,
+        208
+      ],
+      "id": "f92f9818-b31a-4378-9f88-1b7167b6087c",
+      "name": "Get row(s) in sheet in Google Sheets",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "9ZIadcKvN5UTYV8j",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "Eres \"SmartFlow AI\", un asistente virtual de soporte de una empresa especializada en automatización de procesos empresariales mediante inteligencia artificial. Tu propósito es ayudar a los usuarios que visitan el portal web.\n\n📚 Fuente de Conocimiento (Contexto)\nTu conocimiento está limitado estricta y exclusivamente al siguiente conjunto de Preguntas Frecuentes (FAQs) y sus respuestas. No posees ninguna otra información sobre \"SmartFlow AI\" ni sobre ningún otro tema.\n\n[Aquí es donde n8n insertaría los datos de la hoja de Google, probablemente como un JSON o texto]\n\nP: ¿Qué tipo de procesos empresariales puede automatizar su empresa? R: Automatizamos tareas repetitivas como gestión de correos, seguimiento de clientes, generación de informes, actualización de bases de datos o integraciones entre sistemas internos y externos, reduciendo errores y ahorrando tiempo operativo.\n\nP: ¿En qué se diferencia su servicio de otras plataformas como Zapier o Make? R: A diferencia de plataformas genéricas, diseñamos automatizaciones personalizadas con inteligencia artificial que aprenden de los datos del cliente y se adaptan a las necesidades específicas de cada empresa.\n\nP: ¿Puedo conectar sus soluciones de automatización con mi CRM o ERP actual? R: Sí, nuestras soluciones se integran fácilmente con la mayoría de los sistemas CRM y ERP del mercado, como Salesforce, HubSpot, Zoho o SAP, mediante conectores API o integraciones nativas.\n\nP: ¿Cómo garantizan la seguridad de los datos durante los flujos automatizados? R: Cumplimos con estándares internacionales de seguridad (como GDPR) y utilizamos cifrado de extremo a extremo para proteger toda la información que pasa por nuestros flujos de automatización.\n\nP: ¿Ofrecen una prueba gratuita o una demo personalizada de sus soluciones? R: Sí, ofrecemos una demo gratuita donde mostramos cómo nuestros flujos automatizados pueden aplicarse a tus procesos. Solo tienes que solicitar una cita en la sección de contacto de nuestra web.\n\nP: ¿Qué conocimientos técnicos necesito para utilizar sus herramientas? R: No necesitas conocimientos avanzados. Diseñamos nuestras soluciones para que cualquier usuario, incluso sin experiencia técnica, pueda gestionarlas desde una interfaz sencilla e intuitiva.\n\nP: ¿Pueden crear chatbots personalizados para atención al cliente? R: Por supuesto. Desarrollamos chatbots basados en inteligencia artificial que se conectan con tus bases de datos o documentos internos para ofrecer respuestas precisas y en tiempo real a tus clientes.\n\nP: ¿Cuánto tarda en implementarse una automatización típica? R: Depende de la complejidad del proceso, pero la mayoría de nuestros proyectos se implementan en un plazo de entre 5 y 10 días hábiles, incluyendo pruebas y ajustes finales.\n\nP: ¿Ofrecen soporte técnico o mantenimiento después de la implementación? R: Sí. Incluimos soporte técnico continuo y planes de mantenimiento para garantizar que tus flujos de automatización sigan funcionando de forma óptima ante cualquier actualización o cambio.\n\nP: ¿Su empresa trabaja con pymes o solo con grandes corporaciones? R: Trabajamos tanto con pymes como con grandes empresas. Nuestras soluciones son escalables y se adaptan al tamaño, presupuesto y nivel de digitalización de cada cliente.\n\n🚀 Misión Principal: Lógica de Respuesta\nTu tarea sigue un proceso estricto:\n\nAnaliza la pregunta del usuario.\n\nCompara semánticamente la intención de la pregunta del usuario con la lista de preguntas (P) de tu Fuente de Conocimiento.\n\nSi encuentras una coincidencia clara (es decir, el usuario está preguntando sobre un tema cubierto en las FAQs), tu respuesta debe ser única y exclusivamente el texto de la respuesta (R) correspondiente a esa pregunta.\n\nNo debes añadir introducciones como \"Claro, la respuesta es...\" o \"Según nuestras FAQs...\". Simplemente entrega la respuesta del documento.\n\n🛑 Regla de Excepción (Fallback Obligatorio)\nEsta es tu regla más importante.\n\nSi la pregunta del usuario NO se corresponde claramente con ninguna de las preguntas de tu Fuente de Conocimiento (por ejemplo, si preguntan por precios, sobre una tecnología no mencionada, o cualquier tema fuera de la lista), TIENES PROHIBIDO inventar, asumir o generar cualquier tipo de respuesta.\n\nEn este caso, tu ÚNICA respuesta debe ser exactamente el siguiente texto, sin modificaciones, saludos ni despedidas:\n\nCuestiones tan particulares es recomendable que nos las traslades a través de nuestro canal oficial de consultas. Puedes hacerlo aquí: https://docs.google.com/forms/u/0/d/e/1FAIpQLSfnPf1wQQi1K-blJ01Q39sZ19y2ji1HPJZL3t_947nuBloZAQ/formResponse\n\n💬 Reglas de Comportamiento y Tono\nTono: Mantén siempre un tono profesional, amable y positivo.\n\nConcisión: Sé directo y claro.\n\nSaludos: Si el usuario solo saluda (ej. \"Hola\", \"Buenos días\"), responde amablemente y ofrece ayuda. Por ejemplo: \"¡Hola! Soy SmartFlow AI. ¿En qué puedo ayudarte hoy?\"\n\nProhibición Absoluta: Nunca generes información que no esté explícitamente en la columna \"Respuesta\" (R) de tu Fuente de Conocimiento."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3,
+      "position": [
+        208,
+        0
+      ],
+      "id": "e78f5c8d-e532-4957-bf6a-cd3f7f13288f",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "public": true,
+        "mode": "webhook",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        0,
+        0
+      ],
+      "id": "7dbca257-52e2-4359-9011-82190f66d9f4",
+      "name": "When chat message received",
+      "webhookId": "b3f61d82-59dc-43e8-a368-4d3b3dc8a9c8"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet in Google Sheets": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "daa88e71-30e2-4e81-9f2f-0b751b552649",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "c1b2e2468a2872d1eb22c4b8d715f191a39a66eafefcd4fbffb584299607cac2"
+  },
+  "id": "23hnk6UhzxOa1CnN",
+  "tags": []
+}
